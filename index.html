@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Lanka Utility Management System</title>
+    <!-- Load Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for the dashboard layout */
+        .sidebar-item-active {
+            background-color: #3b82f6; /* Tailwind blue-500 */
+            color: white !important;
+            border-radius: 0.5rem;
+        }
+        .sidebar-item-active a {
+            color: white !important;
+        }
+        .sidebar-item-active a:hover {
+            background-color: #2563eb; /* Tailwind blue-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans antialiased">
+
+    <div id="app" class="flex">
+        <!-- Sidebar -->
+        <aside class="sidebar w-64 bg-gray-800 text-gray-400 p-4 flex flex-col h-screen sticky top-0 transform transition-transform duration-300 ease-in-out z-20">
+            <div class="logo flex items-center mb-10 mt-2">
+                <i class="fa-solid fa-leaf text-2xl text-green-400 mr-2"></i>
+                <span class="text-xl font-semibold text-white">CoreUtility</span>
+            </div>
+            <nav>
+                <ul class="space-y-2">
+                    <!-- Dashboard (Active) -->
+                    <li class="p-2 hover:bg-gray-700 rounded-lg sidebar-item-active">
+                        <a href="#" class="flex items-center space-x-3 text-sm font-medium">
+                            <i class="fa-solid fa-house w-5"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <!-- Customers link (Redirects to customers.html) -->
+                    <li class="p-2 hover:bg-gray-700 rounded-lg">
+                        <a href="customers.html" class="flex items-center space-x-3 text-sm font-medium text-gray-400 hover:text-white transition">
+                            <i class="fa-solid fa-user w-5"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-2 text-sm font-medium text-gray-400 hover:bg-gray-700 hover:text-white rounded-lg transition">
+                            <i class="fa-solid fa-gauge-high w-5"></i>
+                            <span>Meters</span>
+                        </a>
+                    </li>
+                    <!-- Billing link (Redirects to bill.html) -->
+                    <li class="p-2 hover:bg-gray-700 rounded-lg">
+                        <a href="bill.html" class="flex items-center space-x-3 text-sm font-medium text-gray-400 hover:text-white transition">
+                            <i class="fa-solid fa-file-invoice w-5"></i>
+                            <span>Billing</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-2 text-sm font-medium text-gray-400 hover:bg-gray-700 hover:text-white rounded-lg transition">
+                            <i class="fa-solid fa-wallet w-5"></i>
+                            <span>Tariffs</span>
+                        </a>
+                    </li>
+                    <!-- Reports link (Redirects to Report.html) -->
+                    <li class="p-2 hover:bg-gray-700 rounded-lg">
+                        <a href="Report.html" class="flex items-center space-x-3 text-sm font-medium text-gray-400 hover:text-white transition">
+                            <i class="fa-solid fa-chart-line w-5"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content flex-1 p-6 lg:p-10">
+            <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-4 lg:mb-0">Sri Lanka Utility Management System</h1>
+                <div class="header-right flex flex-wrap gap-4">
+                    <div class="search-bar flex items-center bg-white p-2 rounded-xl shadow-md border border-gray-200">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 mr-2"></i>
+                        <input type="text" placeholder="Search by Customer ID, Name, Meter No." class="outline-none text-sm w-48 sm:w-64">
+                    </div>
+                    <div class="utility-select flex items-center bg-white p-2 rounded-xl shadow-md cursor-pointer border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                        Utility: All <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+                <!-- Card 1: Total Registered Customers -->
+                <div class="card bg-white p-5 rounded-xl shadow-lg border border-gray-200 transition-shadow hover:shadow-xl">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Total Registered Customers</h3>
+                    <div class="value text-3xl font-extrabold text-gray-900">
+                        15,450 
+                        <span class="trend inline-block text-green-500 ml-2 text-xl">⬆</span>
+                    </div>
+                    <div class="sub-text text-xs text-red-500 mt-1">
+                        -2.1% Since last Mth ▼
+                    </div>
+                </div>
+                <!-- Card 2: Outstanding Balance -->
+                <div class="card bg-white p-5 rounded-xl shadow-lg border border-gray-200 transition-shadow hover:shadow-xl">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Outstanding Balance</h3>
+                    <div class="value text-3xl font-extrabold text-red-600">
+                        Rs.1,200,890
+                    </div>
+                    <div class="sub-text text-xs text-red-500 mt-1">
+                        Pending Bills <i class="fa-solid fa-circle-exclamation ml-1"></i>
+                    </div>
+                </div>
+                <!-- Card 3: New Supply -->
+                <div class="card bg-white p-5 rounded-xl shadow-lg border border-gray-200 transition-shadow hover:shadow-xl">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">New Supply Requests</h3>
+                    <div class="value text-3xl font-extrabold text-gray-900">
+                        3,120 
+                        <span class="icon-check inline-block text-green-500 ml-2">✔</span>
+                    </div>
+                    <div class="sub-text text-xs text-green-600 mt-1">
+                        +15% New Service Req <i class="fa-solid fa-circle-check ml-1"></i>
+                    </div>
+                </div>
+                <!-- Card 4: Total Revenue -->
+                <div class="card bg-white p-5 rounded-xl shadow-lg border border-gray-200 transition-shadow hover:shadow-xl">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Total Revenue (Current Month)</h3>
+                    <div class="value text-3xl font-extrabold text-blue-600">
+                        Rs.44450,230
+                    </div>
+                    <div class="sub-text text-xs text-yellow-600 mt-1">
+                        12 Unread Meters (Last 7 Days) <i class="fa-solid fa-triangle-exclamation ml-1"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Grid -->
+            <section class="charts-grid grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Revenue Collection Trend (Chart 1) -->
+                <div class="card bg-white p-5 rounded-xl shadow-lg border border-gray-200 lg:col-span-2">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4">Revenue Collection Trend <small class="text-sm font-normal text-gray-500">(Past 12 Months)</small></h3>
+                    <div class="h-64">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Usage Distribution (Chart 3) -->
+                <div class="card bg-white p-5 rounded-xl shadow-lg border border-gray-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Usage Distribution <small class="text-sm font-normal text-gray-500">(by Utility)</small></h3>
+                        <div class="h-48 flex items-center justify-center">
+                            <canvas id="usageChart" class="max-h-full"></canvas>
+                        </div>
+                    </div>
+                    <div class="legend flex justify-center space-x-6 mt-4 text-sm text-gray-600">
+                        <span><span class="dot inline-block w-3 h-3 rounded-full bg-blue-500 mr-1"></span> Water 30%</span>
+                        <span><span class="dot inline-block w-3 h-3 rounded-full bg-teal-500 mr-1"></span> Elec 50%</span>
+                        <span><span class="dot inline-block w-3 h-3 rounded-full bg-yellow-500 mr-1"></span> Gas 20%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Grid (Top Consumers, Aging, Quick Links) -->
+            <section class="bottom-grid grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Top 5 Consumers/Aging Report Column -->
+                <div class="space-y-6">
+                    <!-- Top 5 Consumers (Chart 2) -->
+                    <div class="card bg-white p-5 rounded-xl shadow-lg border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Top 5 Consumers <small class="text-sm font-normal text-gray-500">(by Volume)</small></h3>
+                        <div class="h-48">
+                            <canvas id="consumersChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Defaulter Rate/Aging Report -->
+                    <div class="card aging-report bg-white p-5 rounded-xl shadow-lg border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Defaulter Rate/Aging Report</h3>
+                        <div class="space-y-3">
+                            <div class="progress-group">
+                                <span class="text-sm font-medium text-gray-600">30-60 Days (35%)</span>
+                                <div class="progress-bar w-full bg-gray-200 rounded-full h-3 mt-1">
+                                    <div class="fill bg-yellow-400 h-3 rounded-full" style="width: 35%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-group">
+                                <span class="text-sm font-medium text-gray-600">60-90 Days (500 Customers)</span>
+                                <div class="progress-bar w-full bg-gray-200 rounded-full h-3 mt-1">
+                                    <div class="fill bg-red-500 h-3 rounded-full" style="width: 55%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-group">
+                                <span class="text-sm font-medium text-gray-600"> > 90 Days (10%)</span>
+                                <div class="progress-bar w-full bg-gray-200 rounded-full h-3 mt-1">
+                                    <div class="fill bg-gray-600 h-3 rounded-full" style="width: 10%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- System Status/Alerts -->
+                <div class="card system-status bg-white p-5 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4"><i class="fa-regular fa-bell text-blue-500 mr-2"></i> System Status/Alerts</h3>
+                    <div class="space-y-3 text-sm">
+                        <p class="text-green-600 flex items-center"><i class="fa-solid fa-circle-check text-xs mr-2"></i> Database connection stable.</p>
+                        <p class="text-yellow-600 flex items-center"><i class="fa-solid fa-triangle-exclamation text-xs mr-2"></i> 5 new complaints registered.</p>
+                        <p class="text-gray-600 flex items-center"><i class="fa-solid fa-circle-info text-xs mr-2"></i> Meter data import started (Batch 4).</p>
+                        <p class="text-green-600 flex items-center"><i class="fa-solid fa-circle-check text-xs mr-2"></i> BILLING TRIGGER executed successfully.</p>
+                    </div>
+                </div>
+
+                <!-- Quick Links/Tasks -->
+                <div class="card quick-links bg-white p-5 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4">Quick Links/Tasks</h3>
+                    <div class="space-y-3">
+                        <!-- Button using JS redirection to customers.html -->
+                        <button onclick="location.href='customers.html'" class="w-full text-left bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 px-4 rounded-lg shadow-md transition duration-200">
+                            <i class="fa-solid fa-user-plus mr-2"></i> New Customer Registration
+                        </button>
+                        <!-- Button with a placeholder action -->
+                        <button class="w-full text-left bg-green-500 hover:bg-green-600 text-white font-medium py-3 px-4 rounded-lg shadow-md transition duration-200">
+                            <i class="fa-solid fa-input-text mr-2"></i> Enter Meter Reading
+                        </button>
+                        <!-- Button using JS redirection to Report.html -->
+                        <button onclick="location.href='Report.html'" class="w-full text-left bg-purple-500 hover:bg-purple-600 text-white font-medium py-3 px-4 rounded-lg shadow-md transition duration-200">
+                            <i class="fa-solid fa-chart-bar mr-2"></i> Generate Detailed Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Chart.js Configuration
+        document.addEventListener('DOMContentLoaded', function () {
+            // Data for charts
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const revenueData = [150, 165, 180, 200, 190, 210, 230, 240, 260, 255, 270, 280]; // in thousands
+            const consumerLabels = ['IndusCorp', 'MegaMart', 'CityTransit', 'HydroFarm', 'TechHub'];
+            const consumerData = [5000, 4200, 3800, 3000, 2500]; // in units
+
+            // --- Chart 1: Revenue Collection Trend (Line Chart) ---
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Revenue (in $K)',
+                        data: revenueData,
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)', // blue-500 with opacity
+                        borderColor: '#3b82f6', // blue-500
+                        borderWidth: 2,
+                        tension: 0.3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#3b82f6',
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: 'Revenue ($K)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { mode: 'index', intersect: false }
+                    }
+                }
+            });
+
+            // --- Chart 2: Top 5 Consumers (Bar Chart) ---
+            const consumersCtx = document.getElementById('consumersChart').getContext('2d');
+            new Chart(consumersCtx, {
+                type: 'bar',
+                data: {
+                    labels: consumerLabels,
+                    datasets: [{
+                        label: 'Consumption (Units)',
+                        data: consumerData,
+                        backgroundColor: [
+                            '#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#6366f1' // Green, Blue, Yellow, Red, Indigo
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { drawOnChartArea: false }
+                        },
+                        y: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // --- Chart 3: Usage Distribution (Doughnut Chart) ---
+            const usageCtx = document.getElementById('usageChart').getContext('2d');
+            new Chart(usageCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Electricity (50%)', 'Water (30%)', 'Gas (20%)'],
+                    datasets: [{
+                        data: [50, 30, 20],
+                        backgroundColor: ['#00b894', '#0984e3', '#fdcb6e'], // Teal, Blue, Yellow
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: true }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

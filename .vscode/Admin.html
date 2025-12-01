@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - Utility Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                    <li><a href="customers.html"><i class="fa-solid fa-user"></i> Customers</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gauge-high"></i> Meters</a></li>
+                    <li><a href="#"><i class="fa-solid fa-file-invoice"></i> Billing</a></li>
+                    <li><a href="#"><i class="fa-solid fa-wallet"></i> Tariffs</a></li>
+                    <li><a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a></li>
+                    <li class="active"><a href="admin.html"><i class="fa-solid fa-gear"></i> Administration</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-title-section">
+                <h1>System</h1>
+                <h1>Administration</h1>
+            </div>
+
+            <div class="admin-controls">
+                <div class="search-input-group">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search by User ID, Name">
+                </div>
+                <button class="btn-add-user">+ Add New User</button>
+            </div>
+
+            <div class="admin-grid">
+                
+                <div class="card user-table-card">
+                    <h3>User Management</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>User ID</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Admin</strong></td>
+                                <td>21 L</td>
+                                <td><span class="status-text active">Active</span></td>
+                                <td><a href="#" class="action-link">Edit</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Admin</strong></td>
+                                <td>22 L</td>
+                                <td><span class="status-text active">Active</span></td>
+                                <td><a href="#" class="action-link">Edit</a></td>
+                            </tr>
+                            <tr>
+                                <td>Cashier</td>
+                                <td>28 L</td>
+                                <td><span class="status-text inactive">Inactive</span></td>
+                                <td><a href="#" class="action-link">Reactivate</a></td>
+                            </tr>
+                            <tr>
+                                <td>Field Officer</td>
+                                <td>25 B</td>
+                                <td><span class="status-text inactive">Inactive</span></td>
+                                <td><a href="#" class="action-link">Reactivate</a></td>
+                            </tr>
+                            <tr>
+                                <td>Field Officer</td>
+                                <td>25 L</td>
+                                <td><span class="status-text inactive">Inactive</span></td>
+                                <td><a href="#" class="action-link">Reactivate</a></td>
+                            </tr>
+                            <tr>
+                                <td>Manager</td>
+                                <td>25 A</td>
+                                <td><span class="status-text inactive">Inactive</span></td>
+                                <td><a href="#" class="action-link">Reactivate</a></td>
+                            </tr>
+                            <tr>
+                                <td>Manager</td>
+                                <td>26 L</td>
+                                <td><span class="status-text active">Active</span></td>
+                                <td><a href="#" class="action-link">Edit</a></td>
+                            </tr>
+                            <tr>
+                                <td>Cashier</td>
+                                <td>24 L</td>
+                                <td><span class="status-text inactive">Inactive</span></td>
+                                <td><a href="#" class="action-link">Reactivate</a></td>
+                            </tr>
+                            <tr>
+                                <td>Agent Provider</td>
+                                <td>25 A</td>
+                                <td><span class="status-text warning">Reset Pass</span></td>
+                                <td><a href="#" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>Dispatcher</td>
+                                <td>27 L</td>
+                                <td><span class="status-text danger">Deactive</span></td>
+                                <td><a href="#" class="action-link">Restore</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="admin-right-panel">
+                    
+                    <div class="card permission-card">
+                        <h3>Role & Permissions</h3>
+                        <div class="permission-item">
+                            <span>Customers</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="permission-item">
+                            <span>System Reports</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="card permission-card">
+                        <h3>Role & Permissions</h3>
+                        <div class="select-row">
+                            <select>
+                                <option>View Details</option>
+                                <option>Edit Details</option>
+                            </select>
+                        </div>
+                        <div class="permission-item">
+                            <span>Reset Password</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="card settings-card-dark">
+                        <h3>System Settings</h3>
+                        <div class="permission-item">
+                            <span>Smart Alerts</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="permission-item">
+                            <span>Email Notifications</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

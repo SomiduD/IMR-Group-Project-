@@ -1,0 +1,329 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Multi-Utility Tariff Calculator</title>
+  <style>
+    body { font-family: system-ui, Arial; background:#f3f7fb; padding:24px; }
+    .card { max-width:700px; margin:20px auto; background:white; border-radius:10px; padding:18px; box-shadow:0 6px 18px rgba(20,30,50,0.08); }
+    h1 { margin:0 0 12px 0; font-size:20px; }
+    label { display:block; margin-top:10px; font-weight:600; }
+    select,input[type="number"],button { width:100%; padding:8px 10px; margin-top:6px; border-radius:6px; border:1px solid #d0d7df; box-sizing:border-box; }
+    .row { display:flex; gap:10px; }
+    .row > * { flex:1; }
+    .small { width:110px; }
+    .result { margin-top:14px; padding:12px; border-radius:8px; background:#f6fbff; border:1px solid #def; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; }
+    th,td { text-align:left; padding:6px; border-bottom:1px solid #eee; }
+    .muted { color:#666; font-size:13px; }
+    .tariff-editor { margin-top:12px; padding:10px; background:#fff9f0; border-radius:8px; border:1px dashed #ffdca8; }
+    .flex { display:flex; gap:8px; align-items:center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Multi-Utility Tariff Calculator</h1>
+    <div class="muted">Supports Electricity, Water & Gas. Select a utility and tariff preset, enter units, then Calculate. Choose <strong>Custom</strong> to enter your own slab rates.</div>
+
+    <label for="utility">Utility</label>
+    <select id="utility">
+      <option value="electricity">Electricity</option>
+      <option value="water">Water</option>
+      <option value="gas">Gas</option>
+    </select>
+
+    <label for="preset">Tariff Preset</label>
+    <select id="preset">
+          </select>
+
+    <div class="tariff-summary" id="tariffSummary"></div>
+
+    <div id="customEditor" style="display:none;" class="tariff-editor">
+      <div class="muted">Edit slab rates (units are per unit price). Enter 0 in limit for infinity (last slab).</div>
+      <div id="customRows"></div>
+      <div style="margin-top:8px;">
+        <button id="saveCustomBtn">Save Custom Tariff</button>
+      </div>
+    </div>
+
+    <label for="units">Units consumed</label>
+    <input type="number" id="units" min="0" value="100">
+
+    <div class="row" style="margin-top:12px;">
+      <button onclick="calculate()" style="flex:1">Calculate</button>
+      <button onclick="resetForm()" style="flex:1; background:#eee; border:1px solid #ddd;">Reset</button>
+    </div>
+
+    <div id="resultBox" class="result" style="display:none;">
+      <div id="totalText" style="font-weight:700; font-size:18px;"></div>
+      <div id="breakdown"></div>
+    </div>
+  </div>
+
+<script>
+/*
+Structure: each tariff preset is an array of slabs:
+  { limit: <number or null>, rate: <number> }
+limit = number means slab covers up to that many units (relative), except the code treats them as slab sizes.
+For simplicity we model slabs as sizes:
+  - e.g. Electricity default: [ {limit:60,rate:20}, {limit:30,rate:25}, {limit:60,rate:30}, {limit:null,rate:35} ]
+null limit = remaining units (infinite)
+*/
+
+const presets = {
+  electricity: {
+    name: "Electricity",
+    options: {
+      "Residential (default)": [
+        {limit:60, rate:20},
+        {limit:30, rate:25},
+        {limit:60, rate:30},
+        {limit:null, rate:35}
+      ],
+      "Commercial (higher last slab)": [
+        {limit:60, rate:25},
+        {limit:30, rate:30},
+        {limit:60, rate:35},
+        {limit:null, rate:45}
+      ],
+      "Custom": null
+    }
+  },
+
+  water: {
+    name: "Water",
+    options: {
+      "Household (default)": [
+        {limit:30, rate:15},
+        {limit:30, rate:20},
+        {limit:60, rate:25},
+        {limit:null, rate:30}
+      ],
+      "Bulk/Industrial": [
+        {limit:50, rate:20},
+        {limit:50, rate:24},
+        {limit:100, rate:28},
+        {limit:null, rate:35}
+      ],
+      "Custom": null
+    }
+  },
+
+  gas: {
+    name: "Gas",
+    options: {
+      "Domestic (default)": [
+        {limit:50, rate:18},
+        {limit:50, rate:22},
+        {limit:100, rate:28},
+        {limit:null, rate:32}
+      ],
+      "Commercial": [
+        {limit:50, rate:22},
+        {limit:100, rate:28},
+        {limit:150, rate:34},
+        {limit:null, rate:40}
+      ],
+      "Custom": null
+    }
+  }
+};
+
+let currentSlabs = []; // active slabs
+let customWorking = []; // for editing custom
+
+const utilityEl = document.getElementById('utility');
+const presetEl = document.getElementById('preset');
+const summaryEl = document.getElementById('tariffSummary');
+const customEditorEl = document.getElementById('customEditor');
+const customRowsEl = document.getElementById('customRows');
+const saveCustomBtn = document.getElementById('saveCustomBtn');
+
+function populatePresets() {
+  const util = utilityEl.value;
+  presetEl.innerHTML = '';
+  const opts = presets[util].options;
+  for (const name in opts) {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    presetEl.appendChild(option);
+  }
+  presetChanged();
+}
+
+function tariffToText(slabs) {
+  if (!slabs) return '';
+  return slabs.map(s => {
+    // CORRECTED: Template literals must be enclosed in backticks (`)
+    if (s.limit === null) return `remaining @ ${s.rate} per unit`;
+    return `${s.limit} units @ ${s.rate} per unit`;
+  }).join(' → ');
+}
+
+function presetChanged() {
+  const util = utilityEl.value;
+  const choice = presetEl.value;
+  const opt = presets[util].options[choice];
+  if (opt === null) {
+    // custom selected
+    customEditorEl.style.display = 'block';
+    // if no customWorking set, initialize with a copy of a default
+    if (!customWorking || customWorking.length === 0) {
+      customWorking = [ {limit:60,rate:20}, {limit:30,rate:25}, {limit:60,rate:30}, {limit:null,rate:35} ];
+    }
+    renderCustomEditor();
+    currentSlabs = customWorking.slice();
+    // CORRECTED: Template literals must be enclosed in backticks (`)
+    summaryEl.innerHTML = `<div class="muted">Custom tariff active — edit rates below and click "Save Custom Tariff".</div>`;
+  } else {
+    customEditorEl.style.display = 'none';
+    currentSlabs = JSON.parse(JSON.stringify(opt)); // deep copy
+    // CORRECTED: Template literals must be enclosed in backticks (`)
+    summaryEl.innerHTML = `<strong>${presets[util].name} — ${choice}</strong><div class="muted">${tariffToText(currentSlabs)}</div>`;
+  }
+}
+
+function renderCustomEditor() {
+  customRowsEl.innerHTML = '';
+  customWorking.forEach((s, idx) => {
+    const row = document.createElement('div');
+    row.className = 'flex';
+    // limit input
+    const limitInput = document.createElement('input');
+    limitInput.type = 'number';
+    limitInput.min = 0;
+    limitInput.value = s.limit === null ? 0 : s.limit; // 0 used for infinity
+    limitInput.placeholder = 'slab size (0=infinite)';
+    limitInput.style.width = '150px';
+    limitInput.addEventListener('change', (e) => {
+      const v = Number(e.target.value);
+      customWorking[idx].limit = (v === 0 ? null : v);
+    });
+
+    const rateInput = document.createElement('input');
+    rateInput.type = 'number';
+    rateInput.min = 0;
+    rateInput.step = '0.01';
+    rateInput.value = s.rate;
+    rateInput.placeholder = 'rate per unit';
+    rateInput.style.width = '150px';
+    rateInput.addEventListener('change', (e) => {
+      customWorking[idx].rate = Number(e.target.value);
+    });
+
+    const label = document.createElement('div');
+    label.style.flex = '1';
+    // CORRECTED: Template literals must be enclosed in backticks (`)
+    label.innerHTML = `<div style="font-weight:600">Slab ${idx+1}</div><div class="muted">(limit | rate)</div>`;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Remove';
+    removeBtn.style.width = '90px';
+    removeBtn.onclick = () => {
+      customWorking.splice(idx,1);
+      renderCustomEditor();
+    };
+
+    row.appendChild(label);
+    row.appendChild(limitInput);
+    row.appendChild(rateInput);
+    row.appendChild(removeBtn);
+    customRowsEl.appendChild(row);
+  });
+
+  // controls to add a slab
+  const addRow = document.createElement('div');
+  addRow.style.marginTop = '8px';
+  addRow.innerHTML = '<button id="addSlabBtn">Add slab</button>';
+  customRowsEl.appendChild(addRow);
+  document.getElementById('addSlabBtn').onclick = () => {
+    customWorking.push({limit: null, rate: 0});
+    renderCustomEditor();
+  };
+}
+
+saveCustomBtn.addEventListener('click', () => {
+  // save current customWorking into the presets object under the same utility "Custom" option
+  const util = utilityEl.value;
+  presets[util].options['Custom'] = JSON.parse(JSON.stringify(customWorking));
+  currentSlabs = JSON.parse(JSON.stringify(customWorking));
+  // CORRECTED: Template literals must be enclosed in backticks (`)
+  summaryEl.innerHTML = `<strong>Custom saved</strong><div class="muted">${tariffToText(currentSlabs)}</div>`;
+  alert('Custom tariff saved for ' + presets[util].name);
+});
+
+utilityEl.addEventListener('change', populatePresets);
+presetEl.addEventListener('change', presetChanged);
+
+function calculate() {
+  const units = Number(document.getElementById('units').value);
+  if (isNaN(units) || units < 0) {
+    alert('Enter a valid non-negative number of units');
+    return;
+  }
+
+  if (!currentSlabs || currentSlabs.length === 0) {
+    alert('No tariff selected');
+    return;
+  }
+
+  let remaining = units;
+  let total = 0;
+  let breakdownHtml = '<table><thead><tr><th>Slab</th><th>Units charged</th><th>Rate</th><th>Amount</th></tr></thead><tbody>';
+  for (let i=0;i<currentSlabs.length && remaining>0;i++){
+    const slab = currentSlabs[i];
+    if (slab.limit === null) {
+      // infinite slab - all remaining units charged here
+      const amtUnits = remaining;
+      const amount = amtUnits * slab.rate;
+      total += amount;
+      // CORRECTED: Template literals must be enclosed in backticks (`)
+      breakdownHtml += `<tr><td>Slab ${i+1} (remaining)</td><td>${amtUnits}</td><td>${formatCurrency(slab.rate)}</td><td>${formatCurrency(amount)}</td></tr>`;
+      remaining = 0;
+    } else {
+      const take = Math.min(remaining, slab.limit);
+      const amount = take * slab.rate;
+      total += amount;
+      // CORRECTED: Template literals must be enclosed in backticks (`)
+      breakdownHtml += `<tr><td>Slab ${i+1} (up to ${slab.limit})</td><td>${take}</td><td>${formatCurrency(slab.rate)}</td><td>${formatCurrency(amount)}</td></tr>`;
+      remaining -= take;
+    }
+  }
+
+  if (remaining > 0) {
+    // no infinite slab defined and still units remain -> treat remaining with last slab's rate if exists
+    const last = currentSlabs[currentSlabs.length-1];
+    const rate = last ? last.rate : 0;
+    const amount = remaining * rate;
+    total += amount;
+    // CORRECTED: Template literals must be enclosed in backticks (`)
+    breakdownHtml += `<tr><td>Overflow</td><td>${remaining}</td><td>${formatCurrency(rate)}</td><td>${formatCurrency(amount)}</td></tr>`;
+  }
+
+  breakdownHtml += '</tbody></table>';
+
+  document.getElementById('resultBox').style.display = 'block';
+  // CORRECTED: Template literals must be enclosed in backticks (`)
+  document.getElementById('totalText').textContent = `Total Bill: Rs. ${total.toFixed(2)}`;
+  document.getElementById('breakdown').innerHTML = breakdownHtml;
+}
+
+function formatCurrency(x) {
+  return 'Rs. ' + Number(x).toFixed(2);
+}
+
+function resetForm() {
+  utilityEl.value = 'electricity';
+  populatePresets();
+  document.getElementById('units').value = 100;
+  document.getElementById('resultBox').style.display = 'none';
+}
+
+// initialize
+populatePresets();
+</script>
+</body>
+</html>
+```

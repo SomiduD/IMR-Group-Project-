@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - Utility Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                    <li class="active"><a href="customers.html"><i class="fa-solid fa-user"></i> Customers</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gauge-high"></i> Meters</a></li>
+                    <li><a href="#"><i class="fa-solid fa-file-invoice"></i> Billing</a></li>
+                    <li><a href="#"><i class="fa-solid fa-wallet"></i> Tariffs</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chart-line"></i> Reports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Customers</h1>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search by Customer ID, Name, Meter No.">
+                </div>
+            </header>
+
+            <section class="controls-row">
+                <div class="balance-toggle">
+                    <span>Total Reading Balance</span>
+                    <div class="toggle-buttons">
+                        <button class="toggle-btn active">Active</button>
+                        <button class="toggle-btn">Inactive</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-card">
+                <div class="table-header">
+                    <h3>Customer Database</h3> <button class="btn-new">+ New Customer</button>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Service Address / Name</th>
+                                <th>Utility Types</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>C-00789</td>
+                                <td>A.K. Sharma</td>
+                                <td class="utility-icons">
+                                    <i class="fa-solid fa-droplet text-blue"></i>
+                                    <i class="fa-solid fa-plug text-teal"></i>
+                                </td>
+                                <td><span class="badge active">Active</span></td>
+                                <td><button class="btn-action">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>C-00789</td>
+                                <td>123 Utility St.</td>
+                                <td class="utility-icons">
+                                    <i class="fa-solid fa-droplet text-blue"></i>
+                                    <i class="fa-solid fa-plug text-teal"></i>
+                                </td>
+                                <td><span class="badge active">Active</span></td>
+                                <td><button class="btn-action">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>C-00512</td>
+                                <td>123 Utility St.</td>
+                                <td class="utility-icons">
+                                    <i class="fa-solid fa-droplet text-blue"></i>
+                                    <i class="fa-solid fa-plug text-teal"></i>
+                                </td>
+                                <td><span class="badge inactive">Inactive</span></td>
+                                <td><button class="btn-action">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>B. Singh12</td>
+                                <td>456 Postal A</td>
+                                <td class="utility-icons">
+                                    <i class="fa-solid fa-droplet text-blue"></i>
+                                    <i class="fa-solid fa-plug text-teal"></i>
+                                </td>
+                                <td><span class="badge active">Active</span></td>
+                                <td><button class="btn-action">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>B. Singh</td>
+                                <td>446 lowel Blvd.</td>
+                                <td class="utility-icons">
+                                    <i class="fa-solid fa-droplet text-blue"></i>
+                                    <i class="fa-solid fa-plug text-teal"></i>
+                                </td>
+                                <td><span class="badge active">Active</span></td>
+                                <td><button class="btn-action">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>C. Patel</td>
+                                <td>779 Supply Ln.</td>
+                                <td class="utility-icons">
+                                    <i class="fa-solid fa-droplet text-blue"></i>
+                                    <i class="fa-solid fa-plug text-teal"></i>
+                                </td>
+                                <td><span class="badge inactive">Inactive</span></td>
+                                <td><button class="btn-action">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>C. Patel</td>
+                                <td>781 Supply Ln.</td>
+                                <td class="utility-icons">
+                                    <i class="fa-solid fa-droplet text-blue"></i>
+                                    <i class="fa-solid fa-plug text-teal"></i>
+                                </td>
+                                <td><span class="badge inactive">Inactive</span></td>
+                                <td><button class="btn-action">View</button></td>
+                            </tr>
+                             <tr>
+                                <td>D. Gupta</td>
+                                <td>782 Supply Ln.</td>
+                                <td class="utility-icons">
+                                    <i class="fa-solid fa-droplet text-blue"></i>
+                                    <i class="fa-solid fa-plug text-teal"></i>
+                                </td>
+                                <td><span class="badge inactive">Inactive</span></td>
+                                <td><button class="btn-action">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

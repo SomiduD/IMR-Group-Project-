@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Utility Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                    <li><a href="customers.html"><i class="fa-solid fa-user"></i> Customers</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gauge-high"></i> Meters</a></li>
+                    <li><a href="#"><i class="fa-solid fa-file-invoice"></i> Billing</a></li>
+                    <li><a href="#"><i class="fa-solid fa-wallet"></i> Tariffs</a></li>
+                    <li class="active"><a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Reports</h1>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search by Report ID, Type, Date...">
+                </div>
+            </header>
+
+            <div class="section-divider">
+                <h3>Total Reading Balance</h3>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="reports-grid">
+                
+                <div class="report-card left-panel">
+                    <h2>Pre-defined Reports</h2>
+                    
+                    <div class="report-section">
+                        <h3>Financial Reports</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-dot"></i> Revenue Summary</li>
+                            <li><i class="fa-solid fa-circle-dot"></i> Outstanding Balances</li>
+                            <li><i class="fa-solid fa-circle-dot"></i> Payment History</li>
+                        </ul>
+                    </div>
+
+                    <div class="report-section">
+                        <h3>Operational Reports</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-dot"></i> Meter Reading Status</li>
+                            <li><i class="fa-solid fa-circle-dot"></i> Payment History</li>
+                            <li><i class="fa-solid fa-circle-dot"></i> Customer Growth</li>
+                        </ul>
+                    </div>
+
+                    <div class="report-section no-border">
+                        <h3>Service Reports</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-dot"></i> Service Request Completion Rates</li>
+                            <li><i class="fa-solid fa-circle-dot"></i> Rates Analysis</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="report-card right-panel">
+                    <h2>Generate Custom Report</h2>
+                    
+                    <form class="custom-report-form">
+                        <div class="form-group">
+                            <label>Select Data Source</label>
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>Customers</option>
+                                    <option>Administrative Staff</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>Meters</option>
+                                    <option>Active Meters</option>
+                                    <option>Inactive Meters</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>Payment Bills</option>
+                                    <option>Overdue Bills</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Filter by Metric</label>
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>Total Consumption Amount</option>
+                                    <option>Total Revenue</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group date-inputs">
+                            <div class="input-wrapper">
+                                <input type="text" placeholder="Start Date / Usage Range (kWh)">
+                                <i class="fa-solid fa-calendar"></i>
+                            </div>
+                            <div class="input-wrapper">
+                                <input type="text" placeholder="End Date / Range">
+                                <i class="fa-solid fa-calendar"></i>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-generate">
+                            + Generate Report
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>
